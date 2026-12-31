@@ -1,0 +1,82 @@
+.ask{padding-bottom:clamp(32px,4vw,52px)}
+.ask h1{margin-bottom:14px;font-size:clamp(2.1rem,1.4rem + 2.2vw,3.4rem)}
+.ask label{display:block;color:var(--body);font-size:1.125rem;margin-bottom:clamp(18px,2.4vw,28px)}
+/* One box holds the text, Clear and Check. The button is the same one used across the site. */
+.box{position:relative;display:flex;gap:8px;align-items:flex-end;padding:8px;border-radius:36px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--lilac),0 18px 40px -24px rgb(16 24 40 / .28);transition:border-radius .25s var(--wide),box-shadow .2s}
+.box:has(.many){border-radius:26px}
+.box:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px var(--brand),0 0 0 4px #F2E7F5,0 18px 40px -24px rgb(16 24 40 / .28)}
+.field{flex:1;min-width:0;display:flex;align-items:flex-start;gap:6px}
+.field textarea{display:block;flex:1;min-width:0;height:auto;resize:none;overflow:hidden auto;white-space:pre-wrap;overflow-wrap:anywhere;border:0;background:none;color:var(--ink);padding:12px 4px 12px 20px;font:500 1.1875rem/28px var(--text)}
+.field textarea.mono{font-family:var(--mono)}
+.field textarea.many{overflow:auto;white-space:pre;font-size:1.0625rem;resize:vertical;min-height:80px;max-height:60vh}
+.field textarea::placeholder{color:#6B6E78;opacity:1;font-weight:400}
+.field textarea:focus-visible{outline:0}
+.clear{flex:none;min-height:44px;margin:4px 0;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--plum);font-weight:600;font-size:1rem}
+.clear:hover{background:var(--mist)}
+.box .btn{flex:none;min-width:136px}
+.box .btn[aria-disabled=true]{background:var(--plum)}
+.under{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 24px;margin-top:12px;min-height:54px}
+.hint{color:var(--body);max-width:52ch}
+.more-line{min-height:44px;margin-top:-9px;padding:0 4px;border:0;background:none;color:var(--plum);font-weight:600;text-decoration:underline;text-decoration-color:var(--lilac);text-underline-offset:.3em}
+.more-line:hover{text-decoration-color:currentColor}
+.problem{margin-top:8px;padding:14px 18px;border-radius:12px;background:var(--warn-bg);color:var(--ink)}
+.options{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 8px);background:var(--white);color:var(--ink);border-radius:16px;padding:8px;box-shadow:0 0 0 1px var(--line),0 28px 56px -20px rgb(16 24 40 / .5);max-height:min(430px,60vh);overflow-y:auto}
+.options li{padding:11px 14px;border-radius:10px;cursor:pointer;min-height:48px}
+.options li:hover{background:#FBF7FC}
+.options [aria-selected=true]{background:var(--mist);box-shadow:inset 3px 0 0 var(--brand)}
+.options b{font-weight:600;display:block;line-height:1.3}
+.options small{font-size:.9375rem;color:var(--body)}
+
+/* Room above the footer, whatever ends the page */
+.answer,.start{padding-bottom:clamp(72px,9vw,136px)}
+.answer{padding-top:clamp(28px,3.4vw,44px);scroll-margin-top:-8px}
+.answer>.back{margin-bottom:24px}
+.msg{border-left:5px solid var(--plum);padding:4px 0 4px clamp(18px,2vw,28px);max-width:860px}
+.msg.bad{border-color:var(--bad)}.msg.warn{border-color:#E07000}
+.msg h2{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.1rem);overflow-wrap:anywhere}
+.msg p{margin-top:10px;color:var(--body);max-width:52ch}
+.asked{overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pick{display:flex;flex-direction:column;gap:8px;margin-top:20px;align-items:flex-start}
+.wait{display:flex;align-items:flex-start;gap:14px;min-height:60vh;color:var(--body);font-weight:500;visibility:hidden;animation:show 0s .28s forwards}
+.wait::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+
+.odd{margin-top:14px;background:var(--warn-bg);border-radius:12px;padding:16px 20px;color:var(--ink)}
+.odd strong{color:var(--warn)}.odd li{margin-top:4px}
+.list{margin-top:22px;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:16px 14px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background-color .2s}
+.list a:hover{background:var(--mist)}
+.list b{font-weight:600;font-size:1.125rem;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.list a:hover b{text-decoration-color:var(--brand)}
+.list small{font-size:1rem;color:var(--body);grid-column:1;overflow-wrap:anywhere}
+.list .tag{grid-row:1/3;grid-column:2}
+.tag{display:inline-block;font:600 .9375rem/1.2 var(--text);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.bad{background:var(--bad-bg);color:var(--bad)}.tag.none{background:var(--mist);color:var(--ink)}
+
+.start{padding-top:clamp(32px,4vw,56px)}
+.start h2{font-size:1.6rem;margin-bottom:18px}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.samples :is(a,button){display:flex;flex-direction:column;justify-content:space-between;gap:20px;width:100%;height:100%;min-height:124px;padding:22px;border:0;border-radius:18px;background:var(--mist);color:var(--ink);text-align:left;text-decoration:none;transition:background-color .25s}
+.samples strong{font:700 1.1875rem/1.3 var(--display);letter-spacing:-.008em;color:var(--plum);overflow-wrap:anywhere;transition:color 0s .08s}
+.samples strong.mono{font:600 1.0625rem/1.4 var(--mono);letter-spacing:0}
+.samples span{color:var(--body);transition:color 0s .08s}
+/* Cards that turn dark on hover: only the card gets the background (on the text it shows as boxes), and the text turns white
+   in one step 30% of the way through, when the card is halfway, so it never fades out against it. */
+.samples :is(a,button):hover{background-color:var(--plum)}.samples :is(a,button):hover :is(strong,span){color:var(--white)}
+.gets-top{margin-top:clamp(44px,5vw,72px)}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.gets div{border-top:2px solid var(--plum);padding:18px 0 22px}
+.gets dt{font:700 1.25rem/1.25 var(--display);margin-bottom:6px}.gets dd{color:var(--body);max-width:40ch}
+.notice{margin-top:20px;color:var(--body);max-width:52ch}.notice a{display:inline-block;padding:3px 0}
+
+@media(max-width:1023px){.samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:759px){.gets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  .box,.box:has(.many){flex-direction:column;align-items:stretch;border-radius:30px}.box .btn{border-radius:22px}.field textarea{padding:12px 0 12px 14px;font-size:1.0625rem;line-height:26px}.field textarea.many{font-size:1rem}.clear{padding:0 10px;margin:3px 0}
+  .samples{grid-template-columns:minmax(0,1fr)}.samples :is(a,button){min-height:0;gap:4px;padding:18px 20px}
+  .list a{grid-template-columns:minmax(0,1fr)}.list .tag{grid-row:auto;grid-column:1;justify-self:start;margin-top:4px}
+  .acts .btn,.source .btn{width:100%}
+}
+@media(max-width:380px){.field{gap:0}.field textarea{padding-left:10px;font-size:1rem}.clear{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.wait::before{border-top-color:var(--line)}}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+{{head}}
+<link rel="stylesheet" href="/css/tool.css">
+<link rel="stylesheet" href="/css/list.css">
+<link rel="stylesheet" href="/css/company.css">
+<script type="module" src="/js/check.js"></script>
+<title>Check a company, CIN or LLPIN | CIN Check</title>
+<meta name="description" content="One search box for Indian companies. Enter a company name, a CIN or an LLPIN, or paste a whole list to see what is valid and what is wrong.">
+</head>
+<body>
+{{nav}}
+<main id="main" tabindex="-1">
+<section class="ask">
+  <div class="wrap">
+    <h1>Check a company, CIN or LLPIN</h1>
+    <form id="form" role="search" novalidate autocomplete="off">
+      <label for="q">Enter one name or number, or paste a list with one number per line</label>
+      <div class="box">
+        <div class="field">
+          <textarea id="q" rows="1" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Infosys Limited" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options" aria-describedby="hint"></textarea>
+          <button class="clear" type="button" id="clear" hidden>Clear</button>
+          <ul class="options" id="options" role="listbox" aria-label="Suggested companies" hidden></ul>
+        </div>
+        <button class="btn" type="submit" id="go" disabled autocomplete="off">Check</button>
+      </div>
+      <div class="under"><p class="hint" id="hint">Names are looked up on our server as you type. A list you paste is checked in this browser and is not sent.</p><button class="more-line" type="button" id="add" hidden>Add another number</button></div>
+      <p class="problem" id="problem" hidden></p>
+      <p class="needs-js" id="needs-js">This page needs JavaScript, and it has not loaded. Check that it is turned on, then reload the page.</p>
+    </form>
+  </div>
+</section>
+<p class="sr" id="say" role="status"></p>
+<section class="answer wrap" id="answer" aria-label="Result" hidden></section>
+<section class="answer wrap" id="table" aria-label="List results" hidden></section>
+<section class="start wrap" id="start" data-mode="{{mode}}" data-count="{{count}}" data-date="{{date}}">
+  <h2>Try one of these</h2>
+  <ul class="samples">
+    <li><a href="/check?q=Infosys%20Limited"><strong>Infosys Limited</strong><span>A company, by its name</span></a></li>
+    <li><a href="/check?q=L17110MH1973PLC019786"><strong class="mono">L17110MH1973PLC019786</strong><span>A company, by its CIN</span></a></li>
+    <li><a href="/check?q=Zomato%20Limited"><strong>Zomato Limited</strong><span>A name that has since changed</span></a></li>
+    <li><a href="/check?q=Razorpay"><strong>Razorpay</strong><span>Private companies that share a name</span></a></li>
+    <li><a href="/check?q=AAT-0367"><strong class="mono">AAT-0367</strong><span>An LLP, by its LLPIN</span></a></li>
+    <li><button type="button" id="sample"><strong>Six numbers at once</strong><span>A list with some mistakes</span></button></li>
+  </ul>
+  <div class="gets-top"><h2>What you get</h2></div>
+  <dl class="gets">
+    <div><dt>For a number</dt><dd>Whether it is valid, exactly what is wrong if it is not, and what each part means.</dd></div>
+    <div><dt>For a company or LLP</dt><dd>Its status, capital, business, registered office and common questions.</dd></div>
+    <div><dt>For a list</dt><dd>One row for each number, with the listing, state, year and type, and a link to the company.</dd></div>
+  </dl>
+  <p class="notice">{{coverage}} <a href="/data">About our data</a></p>
+</section>
+</main>
+{{foot}}
+</body>
+</html>

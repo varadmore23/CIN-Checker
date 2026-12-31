@@ -1,0 +1,161 @@
+@font-face{font-family:"Red Hat Display";src:url(/fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Red Hat Mono";src:url(/fonts/red-hat-mono-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+:root{
+  /* From filesure.in. Their purple is #A860B9; on buttons ours is a touch darker, because white text on it needs 4.5:1. */
+  --ink:#192839;--body:#545454;--brand:#A158B3;--plum:#864D94;--lilac:#C79BD4;--line:#E4CEE9;--tint:#EDDDF1;--mist:#F6EFF8;--peach:#FFF6ED;--night:#101828;--black:#0A0D12;--white:#fff;
+  --good:#15803D;--good-bg:#ECFDF3;--warn:#864606;--warn-bg:#FFF6ED;--bad:#B42318;--bad-bg:#FEF2F2;
+  --glow:radial-gradient(58% 90% at 82% 0%,#EBD8F1 0%,transparent 72%),radial-gradient(46% 80% at 100% 62%,#FFE8D2 0%,transparent 70%),radial-gradient(40% 70% at 0% 100%,#F6EFF8 0%,transparent 75%),#fff;
+  --display:"Red Hat Display","Segoe UI",system-ui,sans-serif;--text:"Red Hat Text","Segoe UI",system-ui,sans-serif;--mono:"Red Hat Mono",Consolas,ui-monospace,monospace;
+  --gut:clamp(20px,4.5vw,72px);--wide:cubic-bezier(.2,0,0,1);--tall:cubic-bezier(.3,.65,.05,1);--link:cubic-bezier(.19,1,.22,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.0625rem/1.55 var(--text);min-width:300px;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;letter-spacing:-.018em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.25rem,1.35rem + 2.7vw,3.75rem)}
+h2{font-size:clamp(1.85rem,1.3rem + 1.9vw,2.9rem)}
+h3{font-size:1.25rem;letter-spacing:-.008em;line-height:1.25}
+p{margin:0;text-wrap:pretty}ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+a{color:var(--plum);text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:var(--white)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:30;background:var(--white);color:var(--ink);padding:12px 20px;border-radius:0 0 12px 12px;font-weight:600}
+.skip:focus{top:0}
+.mono,.btn.mono{font-family:var(--mono);font-variant-ligatures:none}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;border:0;background:var(--brand);color:var(--white);font:600 1.0625rem/1.2 var(--text);text-align:center;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--plum)}.btn:active{background:#6C3E78}
+.btn.light{background:var(--white);color:var(--plum)}.btn.light:hover{background:var(--mist)}.btn.light:active{background:var(--lilac)}
+.btn.quiet{background:none;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--line);min-height:46px;padding:10px 22px;font-size:1rem}
+.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--plum)}
+
+/* Navigation: one solid bar, the same size on every page. No shadow and no see-through blur: while a page changes, the browser
+   paints either of them as a square block behind the round ends. On small screens it opens downwards into the menu and never changes width,
+   so the logo stays exactly where it is. */
+.bar{position:fixed;z-index:20;top:16px;left:50%;translate:-50% 0;width:min(1240px,100% - 32px);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:32px;overflow:hidden;view-transition-name:bar}
+.small-only{display:none}
+.bar-top{display:flex;align-items:center;gap:20px;min-height:64px;padding:8px 8px 8px 26px}
+.mark{width:1.25em;height:auto;margin-right:.5em;vertical-align:-.1em}
+.brand{font:700 1.3rem/1 var(--display);letter-spacing:-.02em;color:inherit;text-decoration:none;padding:10px 0;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;padding:11px 16px;border-radius:999px;white-space:nowrap;transition:background-color .3s,color 0s .15s,opacity .25s}
+.links:hover a:not(:hover,[aria-current]){opacity:.62}
+.links a:hover{color:var(--plum)}
+/* Filled means you are here, in the links and in the button alike */
+.links a[aria-current]{background:var(--brand);color:var(--white)}
+.bar .btn{min-height:46px;padding:10px 22px;font-size:1rem;background:none;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--brand);transition:background-color .25s,color 0s .09s}
+.bar .btn:hover,.bar .btn[aria-current]{background:var(--brand);color:var(--white)}
+.menu-btn{display:none;margin-left:auto;min-width:88px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--brand);color:var(--white);font-weight:600}
+@media(min-width:860px) and (max-width:979px){.links a{padding-inline:11px}.bar-top{gap:10px;padding-left:22px}}
+@media(max-width:859px){
+  .js .menu-btn{display:block}
+  .bar .btn{display:none}.small-only{display:block}
+  .bar-top{flex-wrap:wrap;gap:0 8px;padding-left:22px}
+  .links{flex:1 0 100%;flex-direction:column;margin:0 0 0 -14px;gap:2px;overflow:hidden}
+  .js .links{height:0;visibility:hidden;transition:height .5s var(--tall),visibility 0s .5s}
+  .links a{font:700 clamp(1.6rem,7vw,2.1rem)/1.15 var(--display);letter-spacing:-.02em;padding:10px 14px;border-radius:16px;margin-right:6px}.links a:focus-visible{outline-offset:-3px;border-radius:16px}.links a[aria-current]:focus-visible{outline-color:var(--white)}
+  .links a:first-child{margin-top:8px}.links a:last-child{margin-bottom:18px}
+  .js .links a{opacity:0;transform:translateY(18px);transition:opacity .25s,transform .25s,background-color .3s}
+  html:not(.js) .bar{position:relative;top:0;margin-top:16px}
+  .js .bar.open .links{height:var(--panel,320px);visibility:visible;transition:height .55s var(--tall),visibility 0s}
+  .js .bar.open .links a{opacity:1;transform:none;transition:opacity .8s var(--link),transform .8s var(--link),background-color .3s}
+  .bar.open .links a:nth-child(1){transition-delay:.1s}.bar.open .links a:nth-child(2){transition-delay:.15s}.bar.open .links a:nth-child(3){transition-delay:.2s}.bar.open .links a:nth-child(4){transition-delay:.25s}.bar.open .links a:nth-child(5){transition-delay:.3s}
+}
+@media(max-width:859px) and (max-height:480px){.bar.open{max-height:calc(100dvh - 32px);overflow-y:auto}.links a{font-size:1.35rem;padding:7px 14px}}
+
+/* A CIN split into its six parts, used across the site */
+.split{display:flex;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-weight:600}
+.split span{background:var(--mist);color:var(--plum);padding:.28em .42em;border-radius:5px;line-height:1.1}
+
+/* Questions and answers, on the landing page and on each company */
+.qa details{background:var(--white);border-radius:16px;overflow:clip;interpolate-size:allow-keywords}
+.qa details+details{margin-top:8px}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:18px 22px;cursor:pointer;list-style:none;border-radius:16px;transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{color:var(--plum)}.qa summary:focus-visible{outline-offset:-4px;border-radius:16px}
+.qa summary h3{font:600 1.1875rem/1.35 var(--text);letter-spacing:0;text-wrap:pretty}
+.qa summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(var(--plum) 0 0) 50%/14px 2px no-repeat,linear-gradient(var(--plum) 0 0) 50%/2px 14px no-repeat,var(--mist);transition:rotate .35s var(--wide)}
+.qa [open]>summary::after{background:linear-gradient(var(--white) 0 0) 50%/14px 2px no-repeat,var(--plum);rotate:180deg}
+.qa details>:not(summary){padding:0 72px 24px 22px;color:var(--body);max-width:calc(52ch + 94px);overflow-wrap:anywhere}
+.qa details::details-content{height:0;overflow:clip;transition:height .35s var(--wide),content-visibility .35s allow-discrete}
+.qa details[open]::details-content{height:auto}
+.qa details[open]>:not(summary){animation:rise .5s var(--wide) .04s backwards}
+@media(max-width:560px){.qa summary{padding:16px 18px}.qa details>:not(summary){padding:0 18px 20px}}
+
+/* Footer */
+main{position:relative;z-index:1;background:var(--white);min-height:100svh}
+.foot{background:var(--black);color:#B9C4CF}
+.foot-in{padding-block:clamp(48px,7vw,96px) 32px}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px)}
+.foot .brand{color:var(--white);font-size:clamp(1.9rem,3vw,2.6rem);display:inline-block;padding:0;margin-bottom:16px}
+.foot p{max-width:38ch}
+.foot h2{font:600 1rem/1.4 var(--text);letter-spacing:0;color:var(--white);margin-bottom:10px}
+.foot li a{display:inline-block;color:inherit;text-decoration:none;padding:6px 0}
+.foot li a:hover{color:var(--white);text-decoration:underline}
+.foot-end{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:clamp(40px,5vw,72px);padding-top:24px;border-top:1px solid rgb(255 255 255 / .16);font-size:.9375rem}
+.foot-end p{max-width:56ch}
+@media(max-width:819px){.foot-top{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-top>:first-child{grid-column:1/-1}}
+@media(max-width:430px){.foot-top{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:860px) and (min-height:640px){.js .foot{position:sticky;bottom:0;z-index:0}}
+
+/* The soft glow at the top of every inner page, and the reading pages below it */
+.band,.ask{background:var(--glow);border-bottom:1px solid var(--line);padding:clamp(116px,15vh,160px) 0 clamp(36px,5vw,60px)}
+.read{padding-block:44px clamp(56px,8vw,112px)}
+.read h2{font-size:1.65rem;margin:44px 0 12px;scroll-margin-top:110px}.read h2:first-child{margin-top:0}
+.read p{max-width:52ch;color:var(--body);margin-bottom:14px}
+.read ul{list-style:disc;padding-left:1.2em;color:var(--body);max-width:52ch}.read li{margin-bottom:8px}
+
+/* Shown only if the script a page depends on does not arrive */
+.needs-js{visibility:hidden;animation:show 0s 2.5s forwards;margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--warn-bg);color:var(--ink)}
+html:not(.js) .needs-js{visibility:visible;animation:none}
+@keyframes show{to{visibility:visible}}
+button:disabled{cursor:default}
+
+/* One entrance for everything that arrives with a company: the same rise, time and curve, one piece after another in reading order.
+   record.js sets --i and adds .in. */
+@keyframes rise{from{opacity:0;translate:0 16px}}
+@keyframes draw{from{scale:0 1}}
+.rise:not(.in){opacity:0}
+.rise.in{animation:rise .5s var(--wide) calc(var(--i)*50ms) backwards}
+/* The frame round the key facts only fades: the facts inside it do the moving */
+@keyframes fade{from{opacity:0}}
+.key.rise.in{animation-name:fade}
+
+/* Moving between pages: a diagonal edge wipes the next page in */
+@view-transition{navigation:auto}
+/* The menu does not take part: it stays put while the page changes under it. */
+::view-transition-group(bar),::view-transition-new(bar){animation:none}
+::view-transition-old(bar){display:none}
+@media(prefers-reduced-motion:no-preference){
+  html.glide{scroll-behavior:smooth}
+  ::view-transition{background:var(--lilac)}
+  ::view-transition-image-pair(root){isolation:auto}
+  ::view-transition-old(root){animation:leave .62s var(--wide) both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:enter .62s var(--wide) .11s both;mix-blend-mode:normal}
+}
+@keyframes leave{from{clip-path:polygon(0 0,140% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%)}}
+@keyframes enter{from{clip-path:polygon(140% 0,140% 0,140% 100%,100% 100%)}to{clip-path:polygon(0 0,140% 0,140% 100%,-40% 100%)}}
+@media(prefers-reduced-motion:reduce){
+  *:not(.needs-js),*::before,*::after{animation:none!important;transition:none!important}.wait{visibility:visible!important}
+  .qa details::details-content{transition:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+@media(forced-colors:active){
+  .btn,.menu-btn,.pause,.show button{border:1px solid ButtonText!important}textarea,.field input,.bar,.options,.fan li,.quote,.state,.verdict{border:1px solid CanvasText!important}
+  .options [aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}.show [aria-pressed=true],.steps [aria-current],.links [aria-current],.fan [aria-expanded=true] .tag{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.num i{text-decoration:underline wavy}
+  .quote button::before{display:none}.qa summary::after{content:"+";display:grid;place-items:center;border:1px solid;font:700 1.25rem/1 var(--text);rotate:none!important}.qa [open]>summary::after{content:"\2212"}
+}
+@media print{
+  .bar,.skip,.foot-top,.ask form,.start,.show,.after,.source .btn,.notice,.fix,.idline .btn,.needs-js{display:none!important}
+  .band,.ask,.foot,main{background:none;color:#000;padding:0;position:static!important;min-height:0}.foot-in{padding:12px 0}h1{font-size:18pt;margin:0 0 6pt}h2{font-size:14pt}
+  body{font-size:10pt}table{font-size:9pt}td,tbody th{padding:4pt 8pt 4pt 0!important}tr{break-inside:avoid}.num{font-size:9pt!important}.note{font-size:8pt;margin-top:2pt}
+  .jump,.copy,.back,.card .acts,.answer>div>.msg .acts,.qa summary::after{display:none!important}.rise{opacity:1!important;animation:none!important}
+  .qa details::details-content{height:auto!important;content-visibility:visible!important;transition:none}.qa summary{min-height:0;padding:8pt 0 2pt!important}.qa details>:not(summary){padding:0 0 6pt!important}.sec,.qa details{break-inside:avoid-page}.sec{padding-block:10pt}
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+{{head}}
+<!-- Wait for the whole page before drawing it, so a link to one of its sections opens there and not at the top first -->
+<link rel="expect" href="#end" blocking="render">
+<link rel="stylesheet" href="/css/home.css">
+<script type="module" src="/js/home.js"></script>
+<title>CIN Check: look up companies, CINs and LLPINs</title>
+<meta name="description" content="Look up an Indian company by name, CIN or LLPIN, or check a whole list at once. See what is valid, what is wrong, and the company behind each number.">
+</head>
+<body>
+{{nav}}
+<main id="main" tabindex="-1">
+
+<section class="hero">
+  <div class="lead">
+    <h1>Know the company before you sign</h1>
+    <ul class="features" id="features">
+      <li><h2>One search box for everything</h2><p>A company name, a CIN, an LLPIN or a whole list.</p></li>
+      <li><h2>Keep your list to yourself</h2><p>A list is checked in your browser. It is not sent to us.</p></li>
+      <li><h2>See exactly what is wrong</h2><p>A missing digit, a swapped letter or an impossible year.</p></li>
+      <li><h2>Open the company behind the number</h2><p>Its status, capital, registered office and common questions.</p></li>
+    </ul>
+    <a class="btn" href="/check">Check your CIN number now</a>
+  </div>
+
+  <div class="stage" id="how">
+    <div class="stage-top"><h2 class="stage-title">How to check a CIN</h2><button class="pause" type="button" id="pause" aria-label="Pause the demo" hidden>Pause</button></div>
+    <p class="sr">A sample, played as an animation. Someone pastes three numbers and presses Check. L17110MH1973PLC019786 is valid and belongs to Reliance Industries Limited. AAA-1234 is valid: an LLP. The third is not valid, because its sixth character is the letter O where there should be a digit. Then the first company is opened, and its number is explained part by part.</p>
+    <div class="screen" id="screen" data-view="card" aria-hidden="true">
+      <p class="d-label"><span>Company name, CIN or LLPIN</span><span class="d-sample">Sample</span></p>
+      <div class="d-row"><div class="d-input mono" id="d-input"><span>L17110MH1973PLC019786</span><span>AAA-1234</span><span>L8511OKA1981PLC013115</span></div><div class="d-go" id="d-go">Check</div></div>
+      <div class="d-body">
+        <div class="d-ghost"><i></i><i></i><i></i></div>
+        <ul class="d-list" id="d-list">
+          <li><p><b class="mono">L17110MH1973PLC019786</b><span class="badge">Valid</span></p><small id="d-open">Reliance Industries Limited</small></li>
+          <li><p><b class="mono">AAA-1234</b><span class="badge">Valid</span></p><small>An LLP. It shows no state or year.</small></li>
+          <li><p><b class="mono">L8511<i>O</i>KA1981PLC013115</b><span class="badge no">Not valid</span></p><small>Character 6 is a letter, not a digit.</small></li>
+        </ul>
+        <div class="d-card">
+          <p class="d-name"><span>Reliance Industries Limited</span><span class="badge">Active</span></p>
+          <p class="d-facts">Listed public company, incorporated on 8 May 1973</p>
+          <div class="d-cin" id="d-cin"><span>L</span><span>17110</span><span>MH</span><span>1973</span><span>PLC</span><span>019786</span></div>
+          <p class="d-means"><strong id="d-part">Listing</strong><span id="d-mean">L means it is listed on a stock exchange.</span></p>
+        </div>
+      </div>
+      <svg class="d-hand" id="d-hand" viewBox="0 0 24 24"><path d="M5 2l14 11-6.2.9 3.4 6.6-2.9 1.5-3.4-6.7L5 19.5z" fill="#192839" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="sr" id="step-say" role="status"></p>
+    <ol class="steps" id="steps" aria-label="Steps shown in the demo">
+      <li><button type="button">Paste or type</button></li>
+      <li><button type="button">Press Check</button></li>
+      <li><button type="button">See what is wrong</button></li>
+      <li><button type="button">Open the company</button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="parts" id="parts">
+  <div class="wrap">
+  <h2>Six parts, one number</h2>
+  <p class="intro">A CIN is the 21-character number given to a company when it is registered in India. It is not random. This one belongs to Reliance Industries Limited. An LLP has a shorter number, the LLPIN, such as <span class="mono">AAA-1234</span>, which shows only that it is an LLP.</p>
+  <ul class="fan" id="fan">
+    <li class="open"><button type="button" aria-expanded="true" aria-controls="m1"><span class="code mono">L</span><span class="tag">Listing</span></button><div class="more" id="m1"><div><strong>Listed on a stock exchange</strong><p>L means listed. U means unlisted. The letter changes if the company lists or delists later.</p></div></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="m2"><span class="code mono">17110</span><span class="tag">Industry code</span></button><div class="more" id="m2"><div><strong>The main line of business</strong><p>Five digits from the national industry list used at the time. It can be out of date, so treat it as a hint.</p></div></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="m3"><span class="code mono">MH</span><span class="tag">State</span></button><div class="more" id="m3"><div><strong>Maharashtra</strong><p>Two letters for the state of the registered office. If the office moves to another state, the CIN changes.</p></div></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="m4"><span class="code mono">1973</span><span class="tag">Year</span></button><div class="more" id="m4"><div><strong>Incorporated in 1973</strong><p>The year the company was registered. A new company with an old year is worth a second look.</p></div></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="m5"><span class="code mono">PLC</span><span class="tag">Company type</span></button><div class="more" id="m5"><div><strong>Public limited company</strong><p>PTC is private, OPC is a one person company, GOI is owned by the central government, and there are more.</p></div></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="m6"><span class="code mono">019786</span><span class="tag">Registration number</span></button><div class="more" id="m6"><div><strong>Given by the Registrar</strong><p>Six digits from the Registrar of Companies. Different offices can use the same digits, so it is not enough alone.</p></div></div></li>
+  </ul>
+  </div>
+</section>
+
+<section class="catch" id="catch">
+  <div class="wrap">
+    <h2>Mistakes we catch</h2>
+    <div class="bento">
+      <article class="a"><h3>A missing character</h3><p>A CIN has exactly 21. We tell you which part is short.</p><div class="vis cells" aria-hidden="true"><i>L</i><i>1</i><i>7</i><i>1</i><i>1</i><i>0</i><i>M</i><i>H</i><i>1</i><i>9</i><i>7</i><i>3</i><i>P</i><i>L</i><i>C</i><i>0</i><i>1</i><i>9</i><i>7</i><i>8</i><i>6</i></div></article>
+      <article class="b"><h3>An O typed for a 0</h3><p>We show the likely fix and let you decide.</p><div class="vis swap" aria-hidden="true"><span>L8511</span><b data-fix="0"><u>O</u></b><span>KA1981</span></div></article>
+      <article class="c"><h3>A PAN by accident</h3><p>Paste a PAN, GSTIN or Aadhaar number in your list and we tell you what it is.</p><div class="vis mask" aria-hidden="true"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>1</i><i>2</i><i>3</i><i>4</i><i>F</i></div></article>
+      <article class="d"><h3>A number that only looks right</h3><p>Anyone can write 21 characters in the right order. Valid means correctly formed, so we also point you to where you can confirm the company is real.</p><div class="vis checks" aria-hidden="true"><div><small>The number</small>Correctly formed</div><div><small>The company</small>Confirm with the MCA</div></div></article>
+    </div>
+  </div>
+</section>
+
+{{reviews}}<section class="faq" id="faq">
+  <div class="wrap faq-in">
+    <div class="faq-head"><h2>Questions people ask</h2><p>Still not sure about a number? <a href="/check">Check it now</a> and see what it says.</p></div>
+    <div class="qa">
+      <details name="faq" open><summary><h3>What is a CIN?</h3></summary><p>A Corporate Identity Number is the 21-character number every company gets when it is registered in India. It shows whether the company is listed, its industry, state, year and type, and its registration number.</p></details>
+      <details name="faq"><summary><h3>How is an LLPIN different?</h3></summary><p>An LLPIN belongs to a limited liability partnership. It has three letters and four digits, such as <span class="mono">AAA-1234</span>, and says nothing about the state, year or industry.</p></details>
+      <details name="faq"><summary><h3>Where do I find a company’s CIN?</h3></summary><p>Look at its letterhead, invoices, notices or website. The Companies Act, 2013 requires companies to print it on their business letters, bills and official documents. You can also search for the company by name here.</p></details>
+      <details name="faq"><summary><h3>Does a valid CIN prove that a company is real?</h3></summary><p>No. Valid means the number is correctly formed. A made-up number can follow all the rules, so confirm the company on the Ministry of Corporate Affairs website before you rely on it.</p></details>
+      <details name="faq"><summary><h3>Can a CIN change?</h3></summary><p>Yes. It changes when a company lists or delists, moves its registered office to another state, or changes its type or industry. An old document may show the earlier number.</p></details>
+      <details name="faq"><summary><h3>Can I check many numbers at once?</h3></summary><p>Yes, up to 1,000. Paste them one per line, or copy a column from a spreadsheet. CINs and LLPINs can be mixed.</p></details>
+      <details name="faq"><summary><h3>Is my list sent or saved?</h3></summary><p>No. A list is checked in your browser. If you search for one name or number, or open one company from your list, only that search goes to our server, and we do not record it.</p></details>
+      <details name="faq"><summary><h3>Why can’t I find a company?</h3></summary><p>{{coverage}} A few large bodies, such as State Bank of India and Life Insurance Corporation of India, were set up by their own laws and have no CIN.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close on-dark" id="end">
+  <div class="wrap">
+    <h2 class="sweep" id="sweep">Check the number before you trust the name.</h2>
+    <a class="btn light" href="/check">Check your CIN number now</a>
+  </div>
+</section>
+
+</main>
+{{foot}}
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+{{head}}
+<title>Our data and privacy | CIN Check</title>
+<meta name="description" content="How CIN Check works out its answers, what valid means, where company records come from, and what happens to what you type.">
+</head>
+<body>
+{{nav}}
+<main id="main" tabindex="-1">
+<section class="band"><div class="wrap"><h1>Our data and your privacy</h1></div></section>
+<div class="wrap read">
+
+  <h2 id="valid">What “valid” means</h2>
+  <p>A valid CIN has 21 characters in the right order, with a state and company type we recognise and a year that is possible. A valid LLPIN has three letters and four digits, usually with a hyphen between them.</p>
+  <p>It does not mean the company exists. There is no check digit in a CIN, so a made-up number can look perfect. Only the Ministry of Corporate Affairs (MCA) can confirm a company.</p>
+
+  <h2 id="codes">Where the meanings come from</h2>
+  <p>State, year, listing and company type are read from the number itself, so checking a list needs no company records.</p>
+  <p>We could not find one official list of state and company type codes. Ours is put together from published guides. If the MCA starts using a code we do not know yet, we will say it is not recognised, so check with the MCA before you reject a company for that reason alone.</p>
+  <p>A CIN can change when a company lists, moves to another state or changes its type. The number tells you what was true when it was issued.</p>
+
+  <h2 id="records">Company details</h2>
+  <p>{{records}}</p>
+  <p>The records come from the company master data of the Ministry of Corporate Affairs, which the government publishes on <a href="https://www.data.gov.in/resource/registrars-companies-roc-wise-company-master-data" rel="noopener noreferrer">data.gov.in</a> under the Government Open Data License India. {{readfrom}}</p>
+  <p>Some companies have full details. Others have only a name, number, state, date of incorporation and capital, and we say what is missing. Most private companies and LLPs show no status, because the registration data does not give a current one. For a one person company we show the state but not the address, which is often a home. Each page shows the date of the status, or the date we read the record.</p>
+
+  <h2 id="privacy">Privacy</h2>
+  <ul>
+    <li><strong>A list:</strong> it is checked in your browser. It is not sent to us or saved. The company names beside your numbers come from one public file that is the same for everyone.</li>
+    <li><strong>One name or number:</strong> it is sent to our server to find the company, and names are also sent as you type to suggest matches. If you type a list by hand, that can include the name on its first line. A pasted list is not sent. We do not record it. It appears in the web address, so it stays in your browser history.</li>
+    <li><strong>A company opened from your list:</strong> only that one number is sent.</li>
+    <li>A complete PAN, GSTIN, Aadhaar or DIN number is recognised in your browser and is not sent.</li>
+    <li>We use no cookies and no visitor tracking, and load nothing from other websites.</li>
+  </ul>
+
+  <h2 id="independent">Independent</h2>
+  <p>CIN Check is not affiliated with the Ministry of Corporate Affairs or any government body.</p>
+</div>
+</main>
+{{foot}}
+</body>
+</html>

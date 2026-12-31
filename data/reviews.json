@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "note": "These are sample quotes, not real customers. Replace each one with a real quote you have permission to use, add the person's name, then set sample to false. An empty items list hides the section.",
+  "items": [
+    { "quote": "We check every new supplier’s CIN before the first payment. The numbers that need a second look are already marked for us.", "name": "", "role": "Accounts payable lead", "company": "Manufacturing company" },
+    { "quote": "I paste the whole client list before filing season and see in one go which numbers were typed wrong.", "name": "", "role": "Company secretary", "company": "Advisory firm" },
+    { "quote": "The incorporation date, status and capital are in one place, and the page says how recent they are.", "name": "", "role": "Credit analyst", "company": "Lending company" },
+    { "quote": "New joiners learn what each part of a CIN means while they work. I no longer have to explain it.", "name": "", "role": "Compliance manager", "company": "Logistics company" }
+  ]
+}
