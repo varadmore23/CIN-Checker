@@ -2,7 +2,9 @@
 
 [Open CIN Checker](https://cin-checker-liard.vercel.app/) · [Check a company](https://cin-checker-liard.vercel.app/check) · [Data coverage](https://cin-checker-liard.vercel.app/data)
 
-Search Indian companies and limited liability partnerships by name, Corporate Identification Number (CIN), or LLP Identification Number (LLPIN). Try `L17110MH1973PLC019786` to see the record for Reliance Industries Limited.
+Search Indian companies and limited liability partnerships by name, Corporate Identification Number (CIN), or LLP Identification Number (LLPIN).
+
+[![CIN Checker homepage with a sample CIN broken into its six parts](docs/screenshots/home.png)](https://cin-checker-liard.vercel.app/)
 
 ## What you can check
 
@@ -11,6 +13,26 @@ Search Indian companies and limited liability partnerships by name, Corporate Id
 - Paste one identifier per line to check a list in your browser. Single searches and name suggestions use the server.
 
 The hosted app uses a **preview of 24,845 records**. Coverage and status dates vary. A valid format alone cannot confirm registration, and a missing result may reflect a gap in the dataset. Check the [source notes](docs/SOURCES.md) before relying on a result.
+
+## Screenshots
+
+### Look up a company
+
+[Open the Reliance Industries example](https://cin-checker-liard.vercel.app/check?q=L17110MH1973PLC019786) to see how the CIN `L17110MH1973PLC019786` maps to a company record. The status card includes the date of the underlying data.
+
+![Reliance Industries record showing incorporation date, state, listing status and paid-up capital](docs/screenshots/record.png)
+
+### Check several numbers at once
+
+On the [checker page](https://cin-checker-liard.vercel.app/check), choose **Six numbers at once**. The sample shows three common mistakes. One number uses the letter O in place of a digit, another is too short, and the last contains a future year.
+
+![Six sample identifiers with three valid results and three errors highlighted in their original rows](docs/screenshots/batch.png)
+
+### Search on mobile
+
+| Home | Name suggestions | Company record |
+| :---: | :---: | :---: |
+| ![Mobile homepage with the check button](docs/screenshots/phone.png) | ![Matching companies as you type Reliance](docs/screenshots/search.png) | ![Mobile view of the Reliance Industries record](docs/screenshots/detail.png) |
 
 ## Run locally
 
