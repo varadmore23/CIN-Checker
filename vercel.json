@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp public/favicon.svg dist/",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{data/*.json,public/**,views/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
+}
