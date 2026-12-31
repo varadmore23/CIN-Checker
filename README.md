@@ -36,7 +36,7 @@ The Node server renders HTML from `public/` and `views/`. On startup it opens `d
 
 ## Deploy on Vercel
 
-From a clean checkout, run `npx vercel --prod` and select the existing `cin-checker` project when prompted. The current deployment is manual. Pushing to GitHub alone does not update the live site.
+The Vercel project `cin-checker` is connected to this GitHub repository. Pushes to `main` trigger production deployments. Run `npm test` before merging changes and check the deployment status on GitHub or Vercel.
 
 `vercel.json` routes requests to `api/index.js`, which reuses the Node server and its in-memory register across warm requests. After deployment, check `/api/meta` and the example lookup above.
 
